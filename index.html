@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contagem Regressiva • 17/12/2026 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fff9fb;
+      --sakura-light: #ffe4ec;
+      --sakura-pink: #ffb7c5;
+      --sakura-deep: #d96b8a;
+      --tulip-white: #ffffff;
+      --tulip-ivory: #f6f3eb;
+      --leaf-sage: #7fa07c;
+      --text-main: #4a353b;
+      --text-muted: #7d626a;
+      --shadow-soft: 0 12px 32px rgba(217, 107, 138, 0.14);
+      --shadow-card: 0 8px 24px rgba(74, 53, 59, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(180deg, #fff5f8 0%, #fffbfc 45%, #fdf6f8 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Fundo Árvore Sakura Fixa */
+    .sakura-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.94;
+    }
+
+    .sakura-tree-svg {
+      position: absolute;
+      top: -20px;
+      right: -60px;
+      width: min(850px, 115vw);
+      height: auto;
+      filter: drop-shadow(0 10px 25px rgba(217, 107, 138, 0.12));
+    }
+
+    .sakura-branch-left {
+      position: absolute;
+      top: 12%;
+      left: -50px;
+      width: min(440px, 65vw);
+      height: auto;
+      opacity: 0.85;
+    }
+
+    /* Pétalas Caindo */
+    #sakura-petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 950;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -30px;
+      background: radial-gradient(circle at 30% 30%, #fff0f5, #ffb7c5);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.78;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-5vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.75; }
+      100% {
+        transform: translateY(108vh) translateX(80px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* TELA DE BLOQUEIO ATÉ 17/12/2026 */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(255, 245, 248, 0.72);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #ffc9d7;
+      border-radius: 34px;
+      max-width: 580px;
+      width: 100%;
+      padding: 42px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(217, 107, 138, 0.22);
+      position: relative;
+      z-index: 960;
+    }
+
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sakura-light);
+      color: var(--sakura-deep);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .lock-card h1 {
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .lock-card h1 span {
+      color: var(--sakura-deep);
+      font-style: italic;
+    }
+
+    .lock-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 460px;
+      margin: 0 auto 26px;
+    }
+
+    /* Grade do Contador Regressivo */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(66px, 115px));
+      justify-content: center;
+      gap: 12px;
+      margin: 22px auto 10px;
+    }
+
+    .timer-box {
+      background: linear-gradient(180deg, #ffffff, #fff6f9);
+      border: 1.5px solid #ffd1de;
+      border-radius: 20px;
+      padding: 16px 8px;
+      box-shadow: 0 6px 18px rgba(217, 107, 138, 0.1);
+    }
+
+    .timer-box strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      color: var(--sakura-deep);
+      line-height: 1.05;
+    }
+
+    .timer-box span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Conteúdo Principal (Desbloqueado) */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 110px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 48px 24px 40px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 183, 197, 0.45);
+      border-radius: 32px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 44px;
+      position: relative;
+    }
+
+    .tulip-emblem {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fff, #fff0f5);
+      border-radius: 50%;
+      border: 1.5px solid #ffd1dc;
+      box-shadow: 0 6px 18px rgba(217, 107, 138, 0.15);
+    }
+
+    .badge-date {
+      display: inline-block;
+      background: var(--sakura-light);
+      color: var(--sakura-deep);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      color: var(--text-main);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--sakura-deep);
+      font-style: italic;
+    }
+
+    .hero p.subtitle {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #e57a98, #d15b7c);
+      color: #fff;
+      border: none;
+      padding: 14px 30px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(209, 91, 124, 0.32);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(209, 91, 124, 0.42);
+    }
+
+    /* Divisor com Tulipa Branca */
+    .tulip-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 44px 0 28px;
+    }
+
+    .tulip-divider::before,
+    .tulip-divider::after {
+      content: "";
+      height: 1px;
+      width: 90px;
+      background: linear-gradient(90deg, transparent, #f3b8c8, transparent);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      color: var(--text-main);
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Galeria Polaroid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 26px;
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 14px 14px 20px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #f7dce3;
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      position: relative;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.2deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.2deg); }
+
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.02);
+      box-shadow: 0 16px 34px rgba(217, 107, 138, 0.22);
+      z-index: 3;
+    }
+
+    .polaroid-tulip-pin {
+      position: absolute;
+      top: -12px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      background: #fff;
+      border: 1px solid #ffd6e0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff2f6;
+      margin-bottom: 12px;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .polaroid-meta {
+      font-size: 0.82rem;
+      color: var(--sakura-deep);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Envelopes Interativos */
+    .envelopes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .envelope-card {
+      background: linear-gradient(145deg, #ffffff, #fff3f7);
+      border: 1.5px solid #ffc9d7;
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: all 0.25s ease;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--sakura-deep);
+      box-shadow: 0 14px 28px rgba(217, 107, 138, 0.2);
+    }
+
+    .envelope-icon {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .envelope-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .envelope-card span {
+      font-size: 0.84rem;
+      color: var(--sakura-deep);
+      font-weight: 700;
+    }
+
+    /* Pote do Amor & Bolo */
+    .interactive-duo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid #ffd6e0;
+      border-radius: 26px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .reason-display {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff7fa;
+      border: 1px dashed #f5b3c4;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 18px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--text-main);
+    }
+
+    /* Bolo e Vela Interativa */
+    .cake-stage {
+      margin: 16px auto 12px;
+      cursor: pointer;
+      display: inline-block;
+      user-select: none;
+    }
+
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 0.9s infinite alternate ease-in-out;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.4s ease;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.08) rotate(2deg); }
+    }
+
+    /* Modais / Pop-ups */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 36, 43, 0.58);
+      backdrop-filter: blur(6px);
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border: 2px solid #ffd6e0;
+      border-radius: 28px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 30px 26px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      animation: popIn 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.88) translateY(14px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #fff0f5;
+      color: var(--sakura-deep);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-photo-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin-bottom: 16px;
+    }
+
+    .modal-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      gap: 10px;
+    }
+
+    .btn-soft {
+      background: #fff0f5;
+      color: var(--sakura-deep);
+      border: 1px solid #ffc9d7;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Botão Flutuante Personalizar */
+    .fab-customize {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 1050;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      border: 1.5px solid #ffb7c5;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+
+    .fab-customize:hover {
+      opacity: 1;
+    }
+
+    /* Formulário do Customizador */
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #f2c2cf;
+      border-radius: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .photo-edit-item {
+      background: #fff8fa;
+      border: 1px solid #ffdbe5;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    /* Confetes / Pétalas de Celebração */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1200;
+      font-size: 1.4rem;
+      animation: burstFly 1.6s ease-out forwards;
+    }
+
+    @keyframes burstFly {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(320deg) scale(1.1); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Definições de SVGs Reutilizáveis (Tulipa Branca) -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="white-tulip">
+        <path d="M32 34 C32 45, 31 54, 32 62" stroke="#7fa07c" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M32 54 C24 50, 20 42, 24 35 C28 40, 30 47, 32 54 Z" fill="#8fb08c"/>
+        <path d="M32 50 C40 46, 44 38, 40 31 C36 36, 34 43, 32 50 Z" fill="#7fa07c"/>
+        <path d="M22 22 C20 13, 25 8, 28 11 C26 16, 26 24, 30 33 C24 32, 22 27, 22 22 Z" fill="#f4f1ea" stroke="#dfd9ce" stroke-width="0.8"/>
+        <path d="M42 22 C44 13, 39 8, 36 11 C38 16, 38 24, 34 33 C40 32, 42 27, 42 22 Z" fill="#f4f1ea" stroke="#dfd9ce" stroke-width="0.8"/>
+        <path d="M26 22 C26 12, 32 6, 32 6 C32 6, 38 12, 38 22 C38 29, 35 34, 32 34 C29 34, 26 29, 26 22 Z" fill="#ffffff" stroke="#e5dfd3" stroke-width="0.9"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Árvore Sakura ao Fundo -->
+  <div class="sakura-backdrop" aria-hidden="true">
+    <svg class="sakura-tree-svg" viewBox="0 0 800 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M740 700 C710 560, 680 460, 620 360 C560 260, 440 200, 270 165" stroke="#7c565e" stroke-width="26" stroke-linecap="round"/>
+      <path d="M635 385 C540 340, 430 325, 310 345" stroke="#8a626b" stroke-width="15" stroke-linecap="round"/>
+      <path d="M555 280 C490 200, 420 140, 320 95" stroke="#8a626b" stroke-width="13" stroke-linecap="round"/>
+      <path d="M445 215 C370 190, 290 215, 210 245" stroke="#966c75" stroke-width="10" stroke-linecap="round"/>
+      <path d="M675 455 C600 430, 525 445, 455 475" stroke="#966c75" stroke-width="11" stroke-linecap="round"/>
+      <g opacity="0.92">
+        <circle cx="280" cy="160" r="85" fill="#ffd6e2"/>
+        <circle cx="215" cy="225" r="72" fill="#ffc2d4"/>
+        <circle cx="345" cy="110" r="78" fill="#ffe3ec"/>
+        <circle cx="425" cy="155" r="95" fill="#ffc9d9"/>
+        <circle cx="515" cy="215" r="105" fill="#ffd8e4"/>
+        <circle cx="320" cy="335" r="75" fill="#ffc4d6"/>
+        <circle cx="415" cy="310" r="88" fill="#ffe0ea"/>
+        <circle cx="575" cy="295" r="95" fill="#ffb8cd"/>
+        <circle cx="655" cy="220" r="110" fill="#ffd4e1"/>
+        <circle cx="465" cy="465" r="68" fill="#ffd9e4"/>
+        <circle cx="555" cy="435" r="82" fill="#ffc6d7"/>
+        <circle cx="675" cy="370" r="95" fill="#ffe3ec"/>
+      </g>
+      <g fill="#fff5f8" opacity="0.9">
+        <circle cx="250" cy="150" r="9"/><circle cx="264" cy="158" r="9"/><circle cx="256" cy="170" r="9"/>
+        <circle cx="390" cy="140" r="10"/><circle cx="405" cy="150" r="10"/><circle cx="395" cy="162" r="10"/>
+        <circle cx="330" cy="325" r="8"/><circle cx="342" cy="334" r="8"/><circle cx="334" cy="345" r="8"/>
+        <circle cx="520" cy="240" r="10"/><circle cx="535" cy="248" r="10"/><circle cx="526" cy="260" r="10"/>
+        <circle cx="470" cy="455" r="8"/><circle cx="482" cy="464" r="8"/>
+      </g>
+    </svg>
+
+    <svg class="sakura-branch-left" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 40 C90 65, 180 105, 285 165" stroke="#8a626b" stroke-width="12" stroke-linecap="round"/>
+      <path d="M115 78 C165 65, 215 70, 260 88" stroke="#966c75" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="110" cy="65" r="55" fill="#ffd6e2"/>
+      <circle cx="195" cy="105" r="65" fill="#ffc2d4"/>
+      <circle cx="275" cy="155" r="52" fill="#ffe2eb"/>
+      <circle cx="255" cy="85" r="46" fill="#ffd0de"/>
+    </svg>
+  </div>
+
+  <!-- Pétalas Flutuantes -->
+  <div id="sakura-petals"></div>
+
+  <!-- TELA DE BLOQUEIO COM CONTAGEM REGRESSIVA ATÉ 17/12/2026 -->
+  <div id="lock-screen">
+    <div class="lock-card">
+      <div class="tulip-emblem">
+        <svg width="46" height="46" viewBox="0 0 64 64"><use href="#white-tulip"/></svg>
+      </div>
+      <div class="lock-badge">🔒 Surpresa Bloqueada • 17/12/2026</div>
+      <h1>Falta pouco para o seu dia, <span id="lock-name">Yasmin Ayumi </span></h1>
+      <p class="lock-desc">
+       Para o seu dia, esquentar um pouquinho mais seu coração <strong>17 de dezembro de 2026</strong>!
+      </p>
+
+      <div class="timer-grid" aria-label="Contagem regressiva para o aniversário">
+        <div class="timer-box"><strong id="cd-days">00</strong><span>Dias</span></div>
+        <div class="timer-box"><strong id="cd-hours">00</strong><span>Horas</span></div>
+        <div class="timer-box"><strong id="cd-mins">00</strong><span>Minutos</span></div>
+        <div class="timer-box"><strong id="cd-secs">00</strong><span>Segundos</span></div>
+      </div>
+
+      <p style="margin-top:22px; font-size:0.86rem; color:var(--sakura-deep); font-weight:700;">
+        🌸 Guarde este link e volte quando o relógio zerar 🤍
+      </p>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO DO SITE (LIBERADO EM 17/12/2026) -->
+  <main class="container">
+    <section class="hero">
+      <div class="tulip-emblem">
+        <svg width="46" height="46" viewBox="0 0 64 64"><use href="#white-tulip"/></svg>
+      </div>
+      <div class="badge-date">17 de Dezembro de 2026 • Feliz Aniversário</div>
+      <h1>Para <span id="hero-name">Yasmin Ayumi</span></h1>
+      <p class="subtitle">
+        O grande dia finalmente chegou! Sob as flores de sakura e com tulipas brancas para celebrar o dia mais especial do ano: o seu aniversário.
+      </p>
+      <button class="btn-primary" onclick="openLetterModal()">
+        💌 Abrir Carta de Aniversário
+      </button>
+    </section>
+
+    <div class="tulip-divider">
+      <svg width="36" height="36" viewBox="0 0 64 64"><use href="#white-tulip"/></svg>
+    </div>
+
+    <!-- Galeria de Fotos Polaroid -->
+    <section>
+      <div class="section-title">
+        <h2>Nossas Memórias Favoritas</h2>
+        <p>Clique em cada foto para abrir nossa lembrança especial</p>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <div class="tulip-divider">
+      <svg width="36" height="36" viewBox="0 0 64 64"><use href="#white-tulip"/></svg>
+    </div>
+
+    <!-- Envelopes Surpresa -->
+    <section>
+      <div class="section-title">
+        <h2>Envelopes Para Você</h2>
+        <p>Toque em cada envelope para revelar uma surpresa</p>
+      </div>
+      <div class="envelopes-grid" id="envelopes-grid"></div>
+    </section>
+
+    <!-- Pote do Amor e Vela de Aniversário -->
+    <section class="interactive-duo">
+      <div class="glass-card">
+        <svg width="34" height="34" viewBox="0 0 64 64"><use href="#white-tulip"/></svg>
+        <h3 style="font-size:1.7rem; margin-top:4px;">Motivos Para Te Amar</h3>
+        <div class="reason-display" id="reason-box">
+          O jeito como o seu sorriso transforma qualquer dia comum no meu dia favorito.
+        </div>
+        <button class="btn-soft" onclick="nextReason()">🌸 Sortear Outro Motivo</button>
+      </div>
+
+      <div class="glass-card">
+        <h3 style="font-size:1.7rem;">Faça um Pedido!</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted);">Clique na velinha para assoprar</p>
+        <div class="cake-stage" onclick="blowCandle()" title="Clique para assoprar a vela">
+          <svg width="130" height="130" viewBox="0 0 120 120">
+            <g id="candle-flame" class="flame">
+              <path d="M60 14 C66 24, 68 32, 60 36 C52 32, 54 24, 60 14 Z" fill="#ff9f1c"/>
+              <path d="M60 20 C63 26, 64 31, 60 34 C56 31, 57 26, 60 20 Z" fill="#fff3b0"/>
+            </g>
+            <rect x="56" y="36" width="8" height="22" rx="3" fill="#ff8fab"/>
+            <rect x="28" y="58" width="64" height="22" rx="10" fill="#fff0f5" stroke="#ffb7c5" stroke-width="2"/>
+            <rect x="20" y="78" width="80" height="26" rx="12" fill="#ffd6e2" stroke="#ff9ebb" stroke-width="2"/>
+            <ellipse cx="60" cy="106" rx="48" ry="6" fill="#e5d4d9"/>
+          </svg>
+        </div>
+        <p id="candle-status" style="font-size:0.88rem; font-weight:700; color:var(--sakura-deep);">
+          ✨ A vela está acesa esperando seu pedido
+        </p>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- POP-UP 1: Carta de Aniversário -->
+  <div class="modal-overlay" id="letterModal" onclick="closeModalOnBg(event, 'letterModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('letterModal')">✕</button>
+      <div style="text-align:center; margin-bottom:14px;">
+        <svg width="46" height="46" viewBox="0 0 64 64"><use href="#white-tulip"/></svg>
+        <h2 style="font-size:2rem; color:var(--sakura-deep);">Feliz Aniversário, Meu Amor</h2>
+      </div>
+      <div id="letter-content" style="white-space:pre-line; font-size:1.02rem; color:var(--text-main);"></div>
+    </div>
+  </div>
+
+  <!-- POP-UP 2: Foto Ampliada -->
+  <div class="modal-overlay" id="photoModal" onclick="closeModalOnBg(event, 'photoModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('photoModal')">✕</button>
+      <img id="modal-photo-img" class="modal-photo-img" src="" alt="Nossa memória"/>
+      <span id="modal-photo-date" style="font-size:0.85rem; font-weight:700; color:var(--sakura-deep);"></span>
+      <h3 id="modal-photo-title" style="font-size:1.8rem; margin:4px 0 8px;"></h3>
+      <p id="modal-photo-story" style="color:var(--text-muted);"></p>
+      <div class="modal-nav">
+        <button class="btn-soft" onclick="navigatePhoto(-1)">← Anterior</button>
+        <button class="btn-soft" onclick="navigatePhoto(1)">Próxima →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP 3: Envelope Surpresa -->
+  <div class="modal-overlay" id="envelopeModal" onclick="closeModalOnBg(event, 'envelopeModal')">
+    <div class="modal-box" style="text-align:center;">
+      <button class="modal-close" onclick="closeModal('envelopeModal')">✕</button>
+      <div id="env-modal-icon" style="font-size:2.6rem; margin-bottom:8px;">💌</div>
+      <h3 id="env-modal-title" style="font-size:1.9rem; color:var(--sakura-deep); margin-bottom:12px;"></h3>
+      <p id="env-modal-body" style="font-size:1.05rem; margin-bottom:20px;"></p>
+      <div id="env-modal-extra"></div>
+    </div>
+  </div>
+
+  <!-- POP-UP 4: Personalizar e Baixar -->
+  <div class="modal-overlay" id="customizerModal" onclick="closeModalOnBg(event, 'customizerModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('customizerModal')">✕</button>
+      <h2 style="font-size:1.8rem; margin-bottom:8px;">Preparar Surpresa</h2>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">
+        Adicione o nome dela, as fotos reais de vocês e clique em <strong>Pré-visualizar</strong> para ver como ficou por dentro. Ao clicar em <strong>Baixar Site Pronto</strong>, o arquivo será salvo <strong>bloqueado até 17/12/2026</strong>.
+      </p>
+
+      <div style="margin-bottom:16px;">
+        <button class="btn-soft" style="width:100%;" onclick="togglePreviewUnlock()">
+          👁️ Pré-visualizar Site Desbloqueado (Modo Teste)
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label>Nome dela</label>
+        <input type="text" id="inp-name" />
+      </div>
+      <div class="form-group">
+        <label>Data e hora do desbloqueio (Padrão: 17/12/2026 à 00:00)</label>
+        <input type="datetime-local" id="inp-unlock-date" />
+      </div>
+      <div class="form-group">
+        <label>Texto da Carta de Aniversário</label>
+        <textarea id="inp-letter" rows="5"></textarea>
+      </div>
+
+      <h3 style="font-size:1.3rem; margin:16px 0 8px;">Fotos da Galeria</h3>
+      <div id="photos-editor-list"></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+        <button class="btn-primary" style="flex:1; justify-content:center;" onclick="applyCustomizations()">
+          Salvar Alterações
+        </button>
+        <button class="btn-soft" style="flex:1;" onclick="downloadStandaloneHTML()">
+          ⬇️ Baixar Site Pronto (.html)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dados Embutidos do Site -->
+  <script id="site-config" type="application/json">
+  {
+    "name": "Yasmin Ayumi",
+    "unlockDate": "2026-12-17T00:00:00",
+    "letter": "Dia 17 de dezembro de 2007, exatamente a 19 anos atrás, no Japão bem longe.. bem bem bem bem longe, pra ser mais exato.. do outro lado do mundo KFJKDSJKFSD \n\n Bem godinha e LINDA mds (espero que nossos filhos sejam uma replica sua). \n\nEu amo tanto você, eu te quero tanto.. e eu te vivo! pois você é meu sonho.\n\nJá disse que quero casar com você? pois lembre bem disso!!! \n\nEu Daniel Souza Coelho me casarei com você e serei o melhor que eu puder todos os dias!\n\nVocê me faz sonhar mais alto!, mais alto que você (1.53).\n\nEspero que Seu dia seja incrivel e repleto de felicade, não soltarei sua mão em nenhum momento. 🌸🤍",
+    "photos": [
+      {
+        "title": "Nosso Primeiro Encontro",
+        "date": "Quando fomos na Ri happy",
+        "story": "Foi quando você soltou o Te amo",
+        "img": "IMG_6511.jpeg"
+      },
+      {
+        "title": "Seu Sorriso Tulipa",
+        "date": "Momento que pega meu coração de jeito!",
+        "story": "Minha luz é você",
+        "img": "IMG_0585.jpeg"
+      },
+      {
+        "title": "Sol mais lindo que eu já vi",
+        "date": "Dia perfeito",
+        "story": "Quando dei o primeiro passo para sua mão ser minha",
+        "img": "IMG_0804.jpeg"
+          },
+      {
+        "title": "Buque e o chorinho",
+        "date": "Primeiro Buque que eu comprei e foi para você",
+        "story": "Chorinho mais sincero e lindo.",
+        "img": "IMG_7958.jpeg"
+      },
+      {
+        "title": "Biquinho da corithiana menos corithiana",
+        "date": "Mas eu Amo",
+        "story": "Fica linda de todas as formas",
+        "img": "IMG_9032.jpeg"
+      },
+      {
+        "title": "Feliz Aniversário!",
+        "date": "17 de Dezembro de 2026",
+        "story": "Minha eterna pequena Yamim! Eu te amo",
+        "img": "62bdcfeb-0895-4da6-9ac1-f955abd680fe.JPG"
+      }
+    ],
+    "envelopes": [
+      {
+        "icon": "🌸",
+        "title": "Quando sentir saudade",
+        "subtitle": "Clique para abrir",
+        "body": "Ei minha chulezenta, ta com saudade de mim é? saiba que estou sempre no seu coração! e pensando em você, minha linda princesa."
+      },
+      {
+        "icon": "🤍",
+        "title": "O que mais admiro em você",
+        "subtitle": "Clique para abrir",
+        "body": "Sua coragem!, sempre direi e afirmarei, tenho muito mas muito orgulho de você, minha heroina"
+      },
+      {
+        "icon": "✨",
+        "title": "Nossos próximos sonhos",
+        "subtitle": "Clique para abrir",
+        "body": ""
+      },
+      {
+        "icon": "🎟️",
+        "title": "Seu Vale-Presente",
+        "subtitle": "Surpresa especial",
+        "body": "VALE UM BEIJO COMPLETO: Beijo daquele jeito que você gosta com um tico de cosquinha hehehe!",
+        "isCoupon": true
+      }
+    ],
+    "reasons": [
+      "Seu sorriso é o mais lindo desse mundo.",
+      "O abraço que eu sempre quero em momentos dificeis.",
+      "O seu biquinho de bravona!!!",
+      "A sua rizada gostosa.",
+      "Porque com você tudo ganha sentido"
+    ]
+  }
+  </script>
+
+  <script>
+    let siteData = JSON.parse(document.getElementById('site-config').textContent);
+    let currentPhotoIdx = 0;
+    let currentReasonIdx = 0;
+    let manualPreviewMode = false;
+    let wasLocked = true;
+
+    function renderSite() {
+      document.getElementById('hero-name').textContent = siteData.name;
+      document.getElementById('lock-name').textContent = siteData.name;
+      document.getElementById('letter-content').textContent = siteData.letter;
+
+      const gallery = document.getElementById('gallery-grid');
+      gallery.innerHTML = '';
+      siteData.photos.forEach((photo, index) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid';
+        card.onclick = () => openPhotoModal(index);
+        card.innerHTML = `
+          <div class="polaroid-tulip-pin">
+            <svg width="22" height="22" viewBox="0 0 64 64"><use href="#white-tulip"/></svg>
+          </div>
+          <div class="polaroid-img-wrap">
+            <img src="${photo.img}" alt="${photo.title}" />
+          </div>
+          <div class="polaroid-caption">${photo.title}</div>
+          <div class="polaroid-meta">${photo.date}</div>
+        `;
+        gallery.appendChild(card);
+      });
+
+      const envGrid = document.getElementById('envelopes-grid');
+      envGrid.innerHTML = '';
+      siteData.envelopes.forEach((env, index) => {
+        const item = document.createElement('div');
+        item.className = 'envelope-card';
+        item.onclick = () => openEnvelopeModal(index);
+        item.innerHTML = `
+          <span class="envelope-icon">${env.icon}</span>
+          <h3>${env.title}</h3>
+          <span>${env.subtitle}</span>
+        `;
+        envGrid.appendChild(item);
+      });
+    }
+
+    // Contagem Regressiva e Controle de Bloqueio
+    function updateCountdownAndLock() {
+      const target = new Date(siteData.unlockDate).getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      const lockScreen = document.getElementById('lock-screen');
+
+      if (diff <= 0 || manualPreviewMode) {
+        lockScreen.classList.add('unlocked');
+        document.body.classList.remove('locked');
+        if (wasLocked && diff <= 0) {
+          wasLocked = false;
+          triggerBurst();
+        }
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+
+      wasLocked = true;
+      lockScreen.classList.remove('unlocked');
+      document.body.classList.add('locked');
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    function togglePreviewUnlock() {
+      manualPreviewMode = !manualPreviewMode;
+      updateCountdownAndLock();
+      closeModal('customizerModal');
+      if (manualPreviewMode) {
+        triggerBurst();
+      }
+    }
+
+    // Pétalas de Sakura caindo
+    function spawnSakuraPetals() {
+      const container = document.getElementById('sakura-petals');
+      container.innerHTML = '';
+      for (let i = 0; i < 22; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const size = 10 + Math.random() * 12;
+        p.style.width = size + 'px';
+        p.style.height = (size * 0.8) + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (9 + Math.random() * 10) + 's';
+        p.style.animationDelay = (-Math.random() * 12) + 's';
+        container.appendChild(p);
+      }
+    }
+
+    // Explosão de pétalas
+    function triggerBurst() {
+      const symbols = ['🌸', '🤍', '🌷', '✨'];
+      for (let i = 0; i < 26; i++) {
+        const el = document.createElement('div');
+        el.className = 'burst-particle';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = '50vw';
+        el.style.top = '50vh';
+        const angle = (Math.PI * 2 * i) / 26;
+        const dist = 110 + Math.random() * 180;
+        el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1650);
+      }
+    }
+
+    // Modais
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function openLetterModal() {
+      openModal('letterModal');
+      triggerBurst();
+    }
+
+    function openPhotoModal(index) {
+      currentPhotoIdx = index;
+      const p = siteData.photos[index];
+      document.getElementById('modal-photo-img').src = p.img;
+      document.getElementById('modal-photo-date').textContent = p.date;
+      document.getElementById('modal-photo-title').textContent = p.title;
+      document.getElementById('modal-photo-story').textContent = p.story;
+      openModal('photoModal');
+    }
+
+    function navigatePhoto(dir) {
+      const total = siteData.photos.length;
+      currentPhotoIdx = (currentPhotoIdx + dir + total) % total;
+      openPhotoModal(currentPhotoIdx);
+    }
+
+    function openEnvelopeModal(index) {
+      const env = siteData.envelopes[index];
+      document.getElementById('env-modal-icon').textContent = env.icon;
+      document.getElementById('env-modal-title').textContent = env.title;
+      document.getElementById('env-modal-body').textContent = env.body;
+      const extra = document.getElementById('env-modal-extra');
+      if (env.isCoupon) {
+        extra.innerHTML = `<button class="btn-primary" onclick="triggerBurst(); this.textContent='🎉 Vale Resgatado com Sucesso!'">Resgatar Meu Vale</button>`;
+      } else {
+        extra.innerHTML = '';
+      }
+      openModal('envelopeModal');
+    }
+
+    function nextReason() {
+      currentReasonIdx = (currentReasonIdx + 1) % siteData.reasons.length;
+      document.getElementById('reason-box').textContent = siteData.reasons[currentReasonIdx];
+    }
+
+    function blowCandle() {
+      const flame = document.getElementById('candle-flame');
+      if (!flame.classList.contains('out')) {
+        flame.classList.add('out');
+        document.getElementById('candle-status').textContent = '🎉 Pedido feito! Que todos os seus sonhos se realizem!';
+        triggerBurst();
+      }
+    }
+
+    // Customizador
+    function openCustomizer() {
+      document.getElementById('inp-name').value = siteData.name;
+      document.getElementById('inp-unlock-date').value = siteData.unlockDate.slice(0, 16);
+      document.getElementById('inp-letter').value = siteData.letter;
+
+      const list = document.getElementById('photos-editor-list');
+      list.innerHTML = '';
+      siteData.photos.forEach((p, idx) => {
+        const div = document.createElement('div');
+        div.className = 'photo-edit-item';
+        div.innerHTML = `
+          <label style="font-weight:700; font-size:0.85rem;">Foto ${idx + 1}</label>
+          <input type="file" accept="image/*" style="margin:6px 0;" onchange="handleImageUpload(event, ${idx})" />
+          <input type="text" id="p-title-${idx}" value="${p.title}" placeholder="Título da foto" style="margin-bottom:6px;" />
+          <input type="text" id="p-date-${idx}" value="${p.date}" placeholder="Data / Legenda curta" style="margin-bottom:6px;" />
+          <textarea id="p-story-${idx}" rows="2" placeholder="História desse momento">${p.story}</textarea>
+        `;
+        list.appendChild(div);
+      });
+
+      openModal('customizerModal');
+    }
+
+    function handleImageUpload(event, idx) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        siteData.photos[idx].img = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyCustomizations() {
+      siteData.name = document.getElementById('inp-name').value || siteData.name;
+      const rawDate = document.getElementById('inp-unlock-date').value;
+      if (rawDate) {
+        siteData.unlockDate = rawDate.length === 16 ? rawDate + ':00' : rawDate;
+      }
+      siteData.letter = document.getElementById('inp-letter').value || siteData.letter;
+
+      siteData.photos.forEach((p, idx) => {
+        p.title = document.getElementById(`p-title-${idx}`).value;
+        p.date = document.getElementById(`p-date-${idx}`).value;
+        p.story = document.getElementById(`p-story-${idx}`).value;
+      });
+
+      renderSite();
+      updateCountdownAndLock();
+      closeModal('customizerModal');
+    }
+
+    function downloadStandaloneHTML() {
+      applyCustomizations();
+      // Garante que o arquivo baixado sempre saia bloqueado até a data configurada
+      manualPreviewMode = false;
+      updateCountdownAndLock();
+
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('#sakura-petals').innerHTML = '';
+      clone.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+      clone.querySelector('#site-config').textContent = JSON.stringify(siteData, null, 2);
+
+      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `surpresa-17-12-2026-${siteData.name.toLowerCase().replace(/\s+/g, '-')}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Inicialização
+    renderSite();
+    updateCountdownAndLock();
+    spawnSakuraPetals();
+    setInterval(updateCountdownAndLock, 1000);
+  </script>
+</body>
+</html>
